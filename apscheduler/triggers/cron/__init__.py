@@ -168,7 +168,7 @@ class CronTrigger(BaseTrigger):
                 fieldnum += 1
 
             # Return if the date has rolled past the end date
-            if self.end_date and next_date > self.end_date:
+            if next_date > self.end_date and self.end_date:
                 return None
 
         if fieldnum >= 0:
