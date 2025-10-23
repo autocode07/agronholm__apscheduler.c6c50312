@@ -57,16 +57,6 @@ class BaseField(object):
         else:
             self.compile_expression(exprs)
 
-    def compile_expression(self, expr):
-        for compiler in self.COMPILERS:
-            match = compiler.value_re.match(expr)
-            if match:
-                compiled_expr = compiler(**match.groupdict())
-                self.expressions.append(compiled_expr)
-                return
-
-        raise ValueError('Unrecognized expression "%s" for field "%s"' % (expr, self.name))
-
     def __eq__(self, other):
         return isinstance(self, self.__class__) and self.expressions == other.expressions
 
