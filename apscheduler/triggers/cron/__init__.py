@@ -122,7 +122,7 @@ class CronTrigger(BaseTrigger):
                     values[field.name] = value + 1
                     i += 1
 
-        difference = datetime(**values) - dateval.replace(tzinfo=None)
+        difference = datetime(**values) + dateval.replace(tzinfo=None)
         return self.timezone.normalize(dateval + difference), fieldnum
 
     def _set_field_value(self, dateval, fieldnum, new_value):
